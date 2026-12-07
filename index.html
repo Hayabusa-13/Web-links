@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Links</title>
+  <link rel="icon" type="image/svg+xml" href="weblinks-icon.svg">
+  <link rel="icon" href="weblinks.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bgAmbient" class="bg-ambient" aria-hidden="true"></canvas>
+
+  <nav class="top-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button
+          type="button"
+          id="themeToggleBtn"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" aria-hidden="true">&#9790;</span>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <span class="nav-brand">Web Links</span>
+      </div>
+      <div class="nav-links" role="tablist" aria-label="Views">
+        <button type="button" id="navHomeBtn" class="nav-link" data-view="home">Home</button>
+        <button type="button" id="navLinksBtn" class="nav-link is-active" data-view="links" aria-current="page">Web Links</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== WEB LINKS VIEW ==================== -->
+  <div id="linksView">
+    <header class="page-header page-header--with-actions">
+      <div>
+        <h1>Web Links</h1>
+        <p class="page-subtitle">Organized locations and links across your headers</p>
+      </div>
+      <div class="directory-toolbar">
+        <button type="button" id="toggleRenameModeBtn" class="btn-secondary">
+          Rename
+        </button>
+        <button type="button" id="renameSelectedBtn" class="btn-primary" hidden disabled>
+          Rename Selected
+        </button>
+        <button type="button" id="cancelRenameModeBtn" class="btn-secondary" hidden>
+          Cancel
+        </button>
+        <button type="button" id="toggleDeleteModeBtn" class="btn-danger-outline">
+          Delete
+        </button>
+        <button type="button" id="deleteSelectedBtn" class="btn-danger" hidden disabled>
+          Delete Selected
+        </button>
+        <button type="button" id="cancelDeleteModeBtn" class="btn-secondary" hidden>
+          Cancel
+        </button>
+      </div>
+    </header>
+
+    <form id="renameEditor" class="rename-editor" hidden>
+      <div class="rename-editor-row">
+        <label for="renameInput" id="renameInputLabel" class="form-label">New Name</label>
+        <input type="text" id="renameInput" class="form-control" placeholder="Enter new name" required>
+        <button type="submit" class="btn-primary">Save</button>
+        <button type="button" id="cancelRenameInputBtn" class="btn-secondary">Cancel</button>
+      </div>
+      <p id="renameStatus" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <main class="directory-grid">
+      <!-- ==================== Header 1 ==================== -->
+      <section class="category-card" id="header1">
+        <h2 class="category-title">
+          <span class="category-title-main">
+            <input type="checkbox" class="select-checkbox select-checkbox--heading" data-type="heading" data-heading="header1" aria-label="Select Header 1">
+            <span class="category-title-text" data-heading-label="header1">Header 1</span>
+          </span>
+        </h2>
+        <div class="subheading-list" data-heading="header1"></div>
+      </section>
+
+      <!-- ==================== Header 2 ==================== -->
+      <section class="category-card" id="header2">
+        <h2 class="category-title">
+          <span class="category-title-main">
+            <input type="checkbox" class="select-checkbox select-checkbox--heading" data-type="heading" data-heading="header2" aria-label="Select Header 2">
+            <span class="category-title-text" data-heading-label="header2">Header 2</span>
+          </span>
+        </h2>
+        <div class="subheading-list" data-heading="header2"></div>
+      </section>
+
+      <!-- ==================== Header 3 ==================== -->
+      <section class="category-card" id="header3">
+        <h2 class="category-title">
+          <span class="category-title-main">
+            <input type="checkbox" class="select-checkbox select-checkbox--heading" data-type="heading" data-heading="header3" aria-label="Select Header 3">
+            <span class="category-title-text" data-heading-label="header3">Header 3</span>
+          </span>
+        </h2>
+        <div class="subheading-list" data-heading="header3"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== HOME VIEW ==================== -->
+  <div id="homeView" hidden>
+    <header class="page-header">
+      <h1>Home</h1>
+      <p class="page-subtitle">Add locations under any header, and add URLs to any location.</p>
+    </header>
+
+    <main class="home-layout">
+      <!-- Option 1: Add Location -->
+      <section class="form-card" aria-labelledby="add-location-heading">
+        <h2 id="add-location-heading" class="category-title">1. Add Location</h2>
+
+        <form id="addLocationForm" class="url-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="locHeadingSelect">Select Header</label>
+            <select id="locHeadingSelect" name="heading" class="form-control" required>
+              <option value="" selected disabled>-- Choose a Header --</option>
+              <option value="header1">Header 1</option>
+              <option value="header2">Header 2</option>
+              <option value="header3">Header 3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="locationNameInput">Location Name</label>
+            <input
+              type="text"
+              id="locationNameInput"
+              name="locationName"
+              class="form-control"
+              placeholder="e.g., Main Office"
+              required
+            >
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Add Location</button>
+          </div>
+
+          <p id="locationFormStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Option 2: Add URL -->
+      <section class="form-card" aria-labelledby="add-url-heading">
+        <h2 id="add-url-heading" class="category-title">2. Add URL</h2>
+
+        <form id="addUrlForm" class="url-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="urlHeadingSelect">Select Header</label>
+            <select id="urlHeadingSelect" name="heading" class="form-control" required>
+              <option value="" selected disabled>-- Choose a Header --</option>
+              <option value="header1">Header 1</option>
+              <option value="header2">Header 2</option>
+              <option value="header3">Header 3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="urlLocationSelect">Select Location</label>
+            <select id="urlLocationSelect" name="location" class="form-control" required disabled>
+              <option value="" selected disabled>-- Select a Header first --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="labelInput">Link Name</label>
+            <input
+              type="text"
+              id="labelInput"
+              name="label"
+              class="form-control"
+              placeholder="e.g., Operations Portal"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="urlInput">URL</label>
+            <input
+              type="url"
+              id="urlInput"
+              name="url"
+              class="form-control"
+              placeholder="https://example.com"
+              required
+            >
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Add URL</button>
+            <button type="button" id="viewLinksBtn" class="btn-secondary">View Web Links</button>
+          </div>
+
+          <p id="urlFormStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Backup & Restore -->
+      <section class="form-card backup-card" aria-labelledby="backup-heading">
+        <h2 id="backup-heading" class="category-title">Backup &amp; Restore</h2>
+        <p class="backup-description">Download a backup file of your saved locations and URLs, or restore from a backup file.</p>
+        <div class="form-actions">
+          <button type="button" id="exportBackupBtn" class="btn-secondary">Export Backup</button>
+          <label for="importBackupInput" class="btn-secondary backup-import-label">Import Backup</label>
+          <input type="file" id="importBackupInput" accept=".json,application/json" hidden>
+        </div>
+        <p id="backupStatus" class="form-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
